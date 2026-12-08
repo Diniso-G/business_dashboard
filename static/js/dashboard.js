@@ -140,10 +140,10 @@ function renderResults(data) {
     resdiv.style.display = "block";
 
     if (data.total_revenue !== undefined) {
-        animateCount(document.getElementById("valRevenue"), data.total_revenue, "$");
+        animateCount(document.getElementById("valRevenue"), data.total_revenue, "R");
     }
     if (data.avg_order_value !== undefined) {
-        animateCount(document.getElementById("valAvg"), data.avg_order_value, "$");
+        animateCount(document.getElementById("valAvg"), data.avg_order_value, "R");
     }
     if (data.best_sellers !== undefined) {
         document.getElementById("valTop").textContent = Object.keys(data.best_sellers)[0] || "-";
@@ -179,7 +179,7 @@ function renderResults(data) {
         data.anomalies.forEach(a => {
             const li = document.createElement("li");
             li.className = a.direction === "spike" ? "spike" : "";
-            li.textContent = `${a.label}: ${a.direction} to $${a.value.toLocaleString()} (z=${a.z_score})`;
+            li.textContent = `${a.label}: ${a.direction} to R${a.value.toLocaleString()} (z=${a.z_score})`;
             anomalyList.append(li);
         });
     } else {

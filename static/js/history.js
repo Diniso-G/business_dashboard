@@ -31,8 +31,8 @@ async function loadHistory() {
             <td><input type="checkbox" data-id="${r.id}"></td>
             <td class="hi-name">${r.filename}</td>
             <td>${date}</td>
-            <td>$${(r.total_revenue || 0).toLocaleString()}</td>
-            <td>$${(r.avg_order_value || 0).toLocaleString()}</td>
+            <td>R${(r.total_revenue || 0).toLocaleString()}</td>
+            <td>R${(r.avg_order_value || 0).toLocaleString()}</td>
             <td> <a href="/dashboard?report=${r.id}" class="btn-small">View</a>
                 <button class="btn-small btn-delete-row" data-id="${r.id}" type="button">Delete</button>
             </td>`;

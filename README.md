@@ -101,7 +101,7 @@ business-dashboard/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/theusername/business-dashbord.git
+git clone https://github.com/Diniso-G/business-dashbord.git
 cd business-dashboard
 ```
 

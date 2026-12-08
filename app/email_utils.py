@@ -51,7 +51,7 @@ def build_digest_test(db: Session, user: User) -> str | None:
     lines = [f"Your weekly business dashboard digest ({len(reports)} report(s) this week):", ""]
     for r in reports:
         lines.append(f"- {r.filename} (uploaded {r.uploaded_at:%Y-%m-%d}): "
-                     f"total revenue ${r.total_revenue:,.2f}" if r.total_revenue is not None
+                     f"total revenue R{r.total_revenue:,.2f}" if r.total_revenue is not None
                      else f"- {r.filename} (uploaded {r.uploaded_at:%Y-%m-%d})")
     return "\n".join(lines)
 
