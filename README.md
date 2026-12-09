@@ -211,7 +211,7 @@ bcrypt==4.0.1
 
 ## Future Improvements
 
-- [ ] Restrict `/amin/send-digests` to a real admin role
+- [ ] Restrict `/admin/send-digests` to a real admin role
 - [ ] member removal + workspace delection
 - [ ] password reset + email verification
 - [ ] search/sort/pagination on the History page
