@@ -9,7 +9,10 @@ from app.integration_routes import router as integration_router
 from app.admin_routes import router as admin_router
 #from app.models import Base, engine
 
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
+from fastapi.templating import Jinja2Templates
+from fastapi import Request
+
 import traceback, os
 
 DEBUG = os.getenv("DEBUG", "false").lower() == "true"
@@ -32,6 +35,16 @@ async def debug_exception_handler(request, exc):
     if DEBUG:
         return JSONResponse(status_code=500, content={"error": str(exc), "traceback": traceback.format_exc()})
     return JSONResponse(status_code=500, content={"error": "Something went wrong. Please try again."})
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
+
+@app.get("/terms-and-conditions", response_class=HTMLResponse)
+async def terms_and_conditions(request: Request):
+    return templates.TemplateResponse(request=request, name="terms-and-conditions.html", context={})
+
+@app.get("/privacy-policy", response_class=HTMLResponse)
+async def privacy_policy(request: Request):
+    return templates.TemplateResponse(request=request, name="privacy-policy.html", context={})
 
 if os.getenv("ENABLE_EMAIL_DIGEST", "false").lower() == "true":
     from apscheduler.schedulers.background import BackgroundScheduler
